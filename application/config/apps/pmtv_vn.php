@@ -92,11 +92,6 @@ $config['packages'][] = [
 					'name' => 'angularjs',
 					'version' => '1.7.8',
 					'files' => ['angular.min.js', 'angular-sanitize.min.js']
-				],
-				[
-					'name' => 'MathJax',
-					'version' => '2.7.5',
-					'files' => ['MathJax.js?config=TeX-AMS-MML_HTMLorMML']
 				]
 			]
 		],
@@ -135,11 +130,6 @@ $config['packages'][] = [
 					'name' => 'angularjs',
 					'version' => '1.7.8',
 					'files' => ['angular.min.js', 'angular-sanitize.min.js']
-				],
-				[
-					'name' => 'MathJax',
-					'version' => '2.7.5',
-					'files' => ['MathJax.js?config=TeX-AMS-MML_HTMLorMML']
 				]
 			]
 		]

@@ -67,9 +67,13 @@ class Home extends MY_Controller
 			}
 			if (strpos($row['router'], 'lecture/detail') !== false) {
 				$parentId = $row['parent'];
+				$parents = $row['parents'];
+				$match = null;
+				preg_match('/^,([\d]+),/', $parents, $match);
+				$root = $match[1];
 				$others = $this->getSubCategories($parentId);
-				$sections = $this->getAllLectureSubCategories();
-				$sections = buildTree($sections, 0);
+				$sections = $this->getAllLectureSubCategories($root);
+				$sections = treefy($sections);
 
 				return $this->render('page/detail', compact('row', 'others', 'sections'));
 			}
@@ -161,23 +165,24 @@ class Home extends MY_Controller
 		]);
 	}
 
-	protected function getAllLectureSubCategories()
+	protected function getAllLectureSubCategories($root)
 	{
 		/**
 		 * @var Table_model
 		 */
 		$table_model = $this->table_model;
 		return $table_model->rows([
-					'table' => 'categories',
-					'where' => [
-						'router like ' => '%lecture%',
-						'software' => $this->app('software_id'),
-						'status' => 1,
-						'display' => 1,
-					],
-					'orderBy' => 'ordering',
-					'orderDir' => 'asc'
-				]);
+			'table' => 'categories',
+			'where' => [
+				'router like ' => '%lecture%',
+				'parents like ' => '%,' . $root . ',%',
+				'software' => $this->app('software_id'),
+				'status' => 1,
+				'display' => 1,
+			],
+			'orderBy' => 'ordering',
+			'orderDir' => 'asc'
+		]);
 	}
 
 	protected function getCategoryByAlias($alias)

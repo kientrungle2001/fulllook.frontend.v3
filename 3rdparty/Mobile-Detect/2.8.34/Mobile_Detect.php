@@ -682,7 +682,7 @@ class Mobile_Detect
      *                          from the $headers array instead.
      */
     public function __construct(
-        array $headers = null,
+        array $headers = [],
         $userAgent = null
     ) {
         $this->setHttpHeaders($headers);
