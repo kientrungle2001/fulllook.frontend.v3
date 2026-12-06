@@ -81,7 +81,7 @@ if (isset($_GET['video'])) {
                 poster="http://pmtv4.tiengviettieuhoc.vn/<?php echo @$row['video' . $video_suffix . '_image']; ?>"
                 data-setup='{"techOrder": ["html5", "flash"]}'>
                 <source
-                    src="http://pmtv4.tiengviettieuhoc.vn/videos/video-<?php echo $file ?>-<?= $video_index + 1 ?>.mp4"
+                    src="http://pmtv4.tiengviettieuhoc.vn/videos/video-<?php echo $file ?><?= $video_index > 0 ? ('-' . $video_index) : '-0' ?>.mp4"
                     type="video/mp4">
             </video>
         </div>
