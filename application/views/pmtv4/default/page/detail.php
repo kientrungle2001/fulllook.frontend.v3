@@ -93,7 +93,7 @@ if (isset($_GET['video'])) {
 
 <div class="row mt-3">
 
-    <div class="col-md-5">
+    <div class="col-md-5 offset-md-1">
         <select class="form-select" onchange="selectLecture(this)">
             <option value="<?= $row['alias'] ?>">Chọn Bài giảng khác</option>
             <?php foreach ($others as $other): ?>
@@ -103,7 +103,7 @@ if (isset($_GET['video'])) {
             <?php endforeach; ?>
         </select>
     </div>
-    <div class="col-md-5">
+    <div class="col-md-3">
         <select class="form-select">
             <option value="">Chọn bài tập</option>
         </select>
@@ -114,7 +114,7 @@ if (isset($_GET['video'])) {
 </div>
 
 <div class="row mt-3">
-    <div class="col-md-12">
+    <div class="col-md-10 offset-md-1">
         <img class="img-fluid" src="/assets/images/start.png">
     </div>
 </div>
