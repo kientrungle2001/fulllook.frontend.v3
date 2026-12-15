@@ -74,8 +74,10 @@ class Home extends MY_Controller
 				$others = $this->getSubCategories($parentId);
 				$sections = $this->getAllLectureSubCategories($root);
 				$sections = treefy($sections);
+				$numOfExercises = $this->getNumberOfExercises($row['id']);
+				$exerciseNum = $this->input->get('exerciseNum');
 
-				return $this->render('page/detail', compact('row', 'others', 'sections'));
+				return $this->render('page/detail', compact('row', 'others', 'sections', 'numOfExercises', 'exerciseNum'));
 			}
 			if ($row['router'] == 'news/index') {
 				$newsList = $this->getNewsList($row['id']);
@@ -141,6 +143,22 @@ class Home extends MY_Controller
 			'orderBy' => 'ordering',
 			'orderDir' => 'asc'
 		]);
+	}
+
+	protected function getNumberOfExercises($categoryId) {
+		/**
+		 * @var Table_model
+		 */
+		$table_model = $this->table_model;
+		$where = [
+			'categoryIds like ' => '%,' . $categoryId . ',%',
+			'status' => 1,
+			'software' => $this->app('software_id')
+		];
+		return ceil($table_model->count([
+			'table' => 'questions',
+			'where' => $where,
+		]) / 10);
 	}
 
 	protected function getAllSubCategories($categoryId, $display = null)

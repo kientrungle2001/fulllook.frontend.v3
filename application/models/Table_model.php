@@ -38,4 +38,15 @@ class Table_model extends CI_Model
         $result = $db->get($query['table'], isset($query['start']) ?? null, isset($query['offset']) ?? null);
         return $result->result_array();
     }
+
+    public function count($query) {
+        /**
+         * @var CI_DB
+         */
+        $db = $this->db;
+        if (isset($query['where'])) {
+            $db->where($query['where']);
+        }
+        return $db->count_all_results($query['table']);
+    }
 }

@@ -104,8 +104,12 @@ if (isset($_GET['video'])) {
         </select>
     </div>
     <div class="col-md-3">
-        <select class="form-select">
+        <select class="form-select" id="lecture-detail-select">
             <option value="">Chọn bài tập</option>
+            <?php for ($exercise = 1; $exercise <= $numOfExercises; $exercise++): ?>
+                <option value="<?= $exercise ?>" <?= $exercise == $exerciseNum ? 'selected' : '' ?>>Bài <?= $exercise ?>
+                </option>
+            <?php endfor; ?>
         </select>
     </div>
     <div class="col-md-2">
@@ -115,7 +119,15 @@ if (isset($_GET['video'])) {
 
 <div class="row mt-3">
     <div class="col-md-10 offset-md-1">
-        <img class="img-fluid" src="/assets/images/start.png">
+        <div id="startForm" class="<?= $exerciseNum ? 'd-none' : '' ?>">
+            <img class="img-fluid" src="/assets/images/start.png" usemap="#imagemap">
+            <map name="imagemap">
+                <area id="btn-start" shape="rect" coords="339,45,580,84" href="#">
+            </map>
+        </div>
+        <div id="doForm" class="<?= !$exerciseNum ? 'd-none' : '' ?>">
+
+        </div>
     </div>
 </div>
 
@@ -132,4 +144,21 @@ if (isset($_GET['video'])) {
         let url = '/' + elem.value;
         window.location = url;
     }
+
+    $('#btn-start').click(function () {
+        let lecture_url = '<?= html_escape($row['alias']) ?>';
+        let exerciseNum = $('#lecture-detail-select').val();
+        if (exerciseNum) {
+            window.location = lecture_url + '?exerciseNum=' + exerciseNum + '#practice-section';
+        } else {
+            alert('Bạn phải chọn bài tập để bắt đầu làm');
+        }
+        return false;
+    });
+
+    $('#lecture-detail-select').change(function () {
+        $('#startForm').removeClass('d-none');
+        $('#doForm').addClass('d-none');
+        $(window).trigger('resize');
+    });
 </script>
